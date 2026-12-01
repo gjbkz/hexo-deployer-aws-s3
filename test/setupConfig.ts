@@ -5,10 +5,10 @@ import * as yaml from 'js-yaml';
 import * as path from 'upath';
 
 const isRecordLike = (input: unknown): input is Record<string, unknown> => typeof input === 'object' && input !== null;
-const projectDirectory = path.join(__dirname, 'project');
+const projectDirectory = path.join(process.cwd(), 'test/project');
 
 const copyFiles = async (): Promise<void> => {
-    const imagesDirectory = path.join(__dirname, 'images');
+    const imagesDirectory = path.join(process.cwd(), 'test/images');
     const destDirectory = path.join(projectDirectory, 'source/images');
     await afs.mkdir(destDirectory, {recursive: true});
     for (const name of await afs.readdir(imagesDirectory)) {

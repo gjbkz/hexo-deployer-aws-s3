@@ -3,7 +3,7 @@ import {promises as afs} from 'fs';
 import test from 'ava';
 import * as path from 'upath';
 
-const projectRoot = path.join(__dirname, '..');
+const projectRoot = process.cwd();
 const projectDirectory = path.join(projectRoot, 'test/project');
 
 test.before((t) => {

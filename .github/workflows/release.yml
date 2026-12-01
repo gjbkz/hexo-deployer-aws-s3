@@ -1,20 +1,40 @@
+# Release and recovery: https://github.com/nlibjs/actions#release-procedure
+name: Release
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Operation
+        type: choice
+        options: [verify, stage]
+        default: verify
+        required: true
+      tag:
+        description: "Published Release tag for retry, e.g. v1.2.3"
+        type: string
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag || github.ref }}
+  cancel-in-progress: false
 jobs:
-  Publish:
-    runs-on: ubuntu-latest
-    environment: deploy
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 16.x
-          cache: npm
-          registry-url: https://registry.npmjs.org
-      - run: npm ci
-      - run: npm run build
-      - run: npx @nlib/cleanup-package-json --file package.json
-      - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+  Verify:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'verify'
+    permissions:
+      contents: read
+    uses: nlibjs/actions/.github/workflows/npm-release.yml@81d38ed10938f96f91411f3a345953799187f4ec
+    with:
+      action: verify
+  Stage:
+    if: (github.event_name == 'release' && !github.event.release.prerelease) || inputs.action == 'stage'
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: nlibjs/actions/.github/workflows/npm-release.yml@81d38ed10938f96f91411f3a345953799187f4ec
+    with:
+      action: stage
+      tag: ${{ github.event.release.tag_name || inputs.tag }}

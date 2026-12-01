@@ -4,6 +4,11 @@
 
 AWS S3 deployer plugin for [Hexo](http://hexo.io/).
 
+## Maintenance policy
+
+This project receives compatibility fixes and security updates only. New features are not planned.
+As an alternative, deploy with `aws s3 sync public/ s3://<bucket> --delete`.
+
 ## Installation
 
 ``` bash

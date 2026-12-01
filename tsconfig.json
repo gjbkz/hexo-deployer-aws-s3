@@ -12,6 +12,7 @@
         "noUnusedParameters": true
     },
     "exclude": [
-        "./lib/**/*"
+        "./lib/**/*",
+        "./.test/**/*"
     ]
 }
