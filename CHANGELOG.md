@@ -2,9 +2,9 @@
 
 ## v1.2.0 (2026-12-01)
 
-### Bug Fixes
+### Features
 
-- eslint errors ([c355f3b](https://github.com/gjbkz/hexo-deployer-aws-s3/commit/c355f3b7139f39edd93a49aeb3704ba3c2a7260e))
+- Support ACL-free S3 uploads while preserving existing public-read deployments ([4eb2357](https://github.com/gjbkz/hexo-deployer-aws-s3/commit/4eb2357cc1128bdebcb1073232dfedf8c8a6ea2c)).
 
 ### Build System
 
